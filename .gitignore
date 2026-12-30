@@ -1,0 +1,18 @@
+# Build.ps1 outputs
+/MicMiniTypeless.exe
+/MicMini.ico
+/IconMaker.exe
+/Check.exe
+*.pdb
+
+# Local build and editor state
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.log
+Thumbs.db
+Desktop.ini
