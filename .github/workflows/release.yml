@@ -1,0 +1,30 @@
+name: Build Windows release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build x64 executable
+        shell: pwsh
+        run: |
+          ./Build.ps1
+          $hash = (Get-FileHash ./MicMiniTypeless.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  MicMiniTypeless.exe" | Set-Content -Encoding ascii SHA256SUMS.txt
+      - name: Attach to release
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$env:GITHUB_REF_NAME" MicMiniTypeless.exe SHA256SUMS.txt
